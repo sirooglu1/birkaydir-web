@@ -36,13 +36,17 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ffffff">
+  <style>
+    html, body, .kenar { background-color: var(--zemin); }
+    /* Safari 26 çubuk rengini theme-color yerine ekran kenarındaki sabit öğelerden alır. */
+    .kenar { position: fixed; left: 0; right: 0; height: 6px; z-index: 9999; pointer-events: none; }
+  </style>
   <script>
     // Çubuklar ve zemin uygulamanın temasını izler. Son tema, uygulama yüklenene kadar kullanılır.
     function temaAyarla(koyu) {
       const renk = koyu ? '#000000' : '#ffffff', kok = document.documentElement;
-      kok.style.backgroundColor = renk;
+      kok.style.setProperty('--zemin', renk);
       kok.style.colorScheme = koyu ? 'dark' : 'light';
-      if (document.body) document.body.style.backgroundColor = renk;
       document.querySelector('meta[name="theme-color"]').content = renk;
       try { localStorage.setItem('tema', koyu ? 'koyu' : 'acik'); } catch (_) {}
     }
@@ -62,6 +66,8 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <div class="kenar" style="top: 0"></div>
+  <div class="kenar" style="bottom: 0"></div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
