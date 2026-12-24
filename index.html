@@ -34,7 +34,24 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Çubuklar ve zemin uygulamanın temasını izler. Son tema, uygulama yüklenene kadar kullanılır.
+    function temaAyarla(koyu) {
+      const renk = koyu ? '#000000' : '#ffffff', kok = document.documentElement;
+      kok.style.backgroundColor = renk;
+      kok.style.colorScheme = koyu ? 'dark' : 'light';
+      if (document.body) document.body.style.backgroundColor = renk;
+      document.querySelector('meta[name="theme-color"]').content = renk;
+      try { localStorage.setItem('tema', koyu ? 'koyu' : 'acik'); } catch (_) {}
+    }
+    (() => {
+      let son = null;
+      try { son = localStorage.getItem('tema'); } catch (_) {}
+      temaAyarla(son ? son === 'koyu' : matchMedia('(prefers-color-scheme: dark)').matches);
+    })();
+  </script>
   <meta name="apple-mobile-web-app-title" content="birkaydir">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
