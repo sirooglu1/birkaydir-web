@@ -51562,7 +51562,7 @@ m.p(0,"apikey",u.Z)
 if(c!=null)m.p(0,"Authorization","Bearer "+c)
 p=d!=null
 if(p)m.p(0,"Content-Type","application/json; charset=utf-8")
-if(p)m.p(0,"Prefer","resolution=merge-duplicates,return=minimal")
+if(p)m.p(0,"Prefer",B.d.m(b,"on_conflict=")?"resolution=merge-duplicates,return=minimal":"return=minimal")
 n.r.P(0,m)
 if(p)n.sa1R(B.a9.oF(d,null))
 l=A
